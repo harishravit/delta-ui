@@ -4,10 +4,8 @@
     "index",
     "components/index",
     "hooks/index",
-    "---Sections---",
     "---components---",
     "...components",
-    "---hooks---",
     "...hooks",
     "---Customization---",
     "comment-customization"

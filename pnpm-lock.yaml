@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@hasthiya_/headless-comments-react':
+        specifier: ^2.2.0
+        version: 2.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react:
         specifier: ^1.76.0
         version: 1.76.0(@types/react@19.3.0)(react@19.3.1)
@@ -207,6 +210,17 @@ packages:
       '@noble/hashes': ^1.8.0 || ^2.0.0
     peerDependenciesMeta:
       '@noble/hashes':
+        optional: true
+
+  '@hasthiya_/headless-comments-react@2.2.0':
+    resolution: {integrity: sha512-ZGULRXUiGN/W/WWkF29cxOlg4DCSRG11IGOo2MKJYtyeVpstIX5C4PwEbEwl4vGiJE4xACyjdpez4DMICaG2qQ==}
+    engines: {node: '>=16.0.0'}
+    peerDependencies:
+      '@supabase/supabase-js': '*'
+      react: '>=18.0.0'
+      react-dom: '>=18.0.0'
+    peerDependenciesMeta:
+      '@supabase/supabase-js':
         optional: true
 
   '@humanfs/core@0.19.2':
@@ -1547,6 +1561,11 @@ snapshots:
 
   '@exodus/bytes@1.16.0':
     optional: true
+
+  '@hasthiya_/headless-comments-react@2.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   '@humanfs/core@0.19.2':
     dependencies:

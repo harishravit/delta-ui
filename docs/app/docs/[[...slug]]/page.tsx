@@ -1,6 +1,7 @@
 import { getMDXComponents } from "@/components/mdx";
 import { getPageImageUrl, gitConfig } from "@/lib/shared";
 import { source } from "@/lib/source";
+import { findNeighbour } from "fumadocs-core/page-tree";
 import {
   DocsBody,
   DocsDescription,
@@ -20,6 +21,7 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
 
   const MDX = page.data.body;
   const markdownUrl = `${page.url}.md`;
+  const neighbours = findNeighbour(source.getPageTree(), page.url);
 
   const componentPages = source
     .getPages()
@@ -27,12 +29,22 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
   const componentIndex = componentPages.findIndex(
     (item) => item.url === page.url,
   );
+
   return (
     <DocsPage
       toc={page.data.toc}
       full={page.data.full}
       footer={{
         enabled: !page.data.hideFooter,
+        items: {
+          previous: neighbours.previous
+            ? { name: neighbours.previous.name, url: neighbours.previous.url }
+            : undefined,
+          next: neighbours.next
+            ? {name: neighbours.next.name, url: neighbours.next.url }
+            : undefined,
+
+        },
       }}
     >
       <DocsTitle>{page.data.title}</DocsTitle>

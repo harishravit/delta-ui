@@ -288,14 +288,12 @@ export default CommentDemo;
   <CommentReplyList>
     <CommentReplyItem>
       <CommentContent>
-        {/* Recursively render the replies */}
-        <CommentReplyList>
-          <CommentReplyItem>
-            <CommentContent>
-              {/* Recursively render the replies */}
-            </CommentContent>
-          </CommentReplyItem>
-        </CommentReplyList>
+        <CommentSide />
+        <CommentBody>
+          <CommentHeader />
+          <CommentMessageContent />
+          <CommentFooter />
+        </CommentBody>
       </CommentContent>
     </CommentReplyItem>
   </CommentReplyList>

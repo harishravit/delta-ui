@@ -8,10 +8,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "registry:build": "node scripts/gen-registry.mjs && pnpm dlx shadcn build",
+    "registry:build": "pnpm dlx shadcn build",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@hasthiya_/headless-comments-react": "^2.2.0",
     "lucide-react": "^1.76.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
