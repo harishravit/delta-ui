@@ -1,5 +1,5 @@
 import CommentThreadLine from "@/components/comment/ui/comment-threadline";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 import type { ComponentPropsWithRef } from "react";
 const CommentReplyItem = ({
   className,
@@ -10,11 +10,11 @@ const CommentReplyItem = ({
     <div
       role="comment reply item"
       data-slot="comment-reply-item"
-      className={cn("grid grid-cols-[auto_minmax(0,1fr)] min-w-0", className)}
+      className={cn("grid min-w-0 grid-cols-[auto_minmax(0,1fr)]", className)}
       {...props}
     >
       <CommentThreadLine varients="reply" />
-      <div data-slot="comment-reply-render" className="min-w-0">
+      <div data-slot="comment-reply-render" className="min-w-0 w-full">
         {children}
       </div>
     </div>

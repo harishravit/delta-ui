@@ -2,7 +2,7 @@
 
 import { useThreadLine } from "@/components/comment/context/useThreadLine";
 import CommentRail from "@/components/comment/ui/comment-rail";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 import { type ComponentProps, type ReactNode } from "react";
 
 type ThreadLineVarients = "reply" | "avatar";

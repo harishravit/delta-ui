@@ -2,7 +2,7 @@
 
 import "@/components/comment/comment.css";
 import { CommentThreadLineProvider } from "@/components/comment/context/useThreadLine";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 import { type ComponentProps } from "react";
 type CommentProps = ComponentProps<"div"> & {
   disableBend?: boolean;

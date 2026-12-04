@@ -1,5 +1,5 @@
 import CommentThreadLine from "@/components/comment/ui/comment-threadline";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 import type { ComponentPropsWithRef } from "react";
 
 const CommentSide = ({
@@ -10,7 +10,7 @@ const CommentSide = ({
   return (
     <div
       className={cn(
-        "group/comment-side relative flex flex-col flex-1 gap-y-(--comment-thread-vertical-gap) pt-1",
+        "group/comment-side relative flex flex-col flex-1  gap-y-(--comment-thread-vertical-gap) pt-1",
         className,
       )}
       role="comment side"

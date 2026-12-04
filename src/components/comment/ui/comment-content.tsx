@@ -1,4 +1,4 @@
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 import type { ComponentProps } from "react";
 
 interface CommentContentVarient {
@@ -12,7 +12,7 @@ const CommentContent = ({
   return (
     <div
       className={cn(
-        "[&>[data-slot=comment-side]_[data-slot=comment-avatar]_*]:size-(--comment-avatar-size) grid grid-cols-[calc(var(--comment-avatar-size)+var(--comment-avatar-border))_1fr]   gap-x-(--comment-side-padding-right) flex-1 pt-1 ",
+        "[&>[data-slot=comment-side]_[data-slot=comment-avatar]_*]:size-(--comment-avatar-size) grid grid-cols-[calc(var(--comment-avatar-size)+var(--comment-avatar-border))_minmax(0,1fr)] gap-x-(--comment-side-padding-right) flex-1 min-w-0 w-full",
         className,
       )}
       role="comment content"

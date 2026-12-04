@@ -1,5 +1,5 @@
 import { getUserFallbackName } from "@/components/comment/lib/utils/helpers";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 import { type ComponentPropsWithRef } from "react";
 export const CommentAvatar = ({
   className,
