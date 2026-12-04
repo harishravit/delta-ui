@@ -1,14 +1,14 @@
+/* height: calc(
+    var(--comment-thread-bend-row) + var(--comment-avatar-top-padding)
+  ); */
+
 :root {
   /* ----COMMENT COMPONENT BASE SIZE CONSTANTS---- */
   --comment-avatar-border: 0.125rem;
-  --comment-avatar-size: calc(2.5rem - var(--comment-avatar-border));
+  --comment-avatar-size: round(nearest, 1.8rem, 2px);
   --comment-avatar-top-padding: 0.5rem;
   --comment-thread-line-stroke: 0.125rem;
-  --comment-reply-avatar-size: round(
-    nearest,
-    var(--comment-avatar-size),
-    2px
-  );
+  --comment-reply-avatar-size: round(nearest, var(--comment-avatar-size), 2px);
 
   --comment-footer-avatar-size: round(
     nearest,
@@ -37,7 +37,7 @@
   --comment-thread-bend-gap: round(
     nearest,
     calc(
-      var(--comment-side-padding-right) / 2 + var(--comment-avatar-border)  -
+      var(--comment-side-padding-right) / 2 + var(--comment-avatar-border) -
         var(--comment-thread-line-stroke) * 2
     ),
     2px
@@ -65,16 +65,19 @@
     calc(
       (
           var(--comment-avatar-size) / 2 +
-            var(--comment-avatar-top-padding)
+            (
+              var(--comment-avatar-top-padding) -
+                var(--comment-thread-vertical-gap)
+            )
         ) +
-        var(--comment-avatar-border) 
+        var(--comment-avatar-border) * 2
     ),
     2px
   );
 
   /* ----THREAD BORDER COLOR---- */
   --border-thread-default: var(--color-gray-400);
-  --border-thread-hover: var(--color-gray-500);
+  --border-thread-hover: var(--color-red-600);
 }
 
 /* only reply item: bend center = reply avatar size base */
@@ -88,13 +91,51 @@
     2px
   );
   --comment-avatar-size: var(--comment-reply-avatar-size);
-  --comment-thread-bend-center: round(nearest,calc(
-    (var(--comment-reply-avatar-size) / 2) + var(--comment-avatar-top-padding) +
-      var(--comment-avatar-border) * 2
-  ),2px)
-  --comment-thread-vertical-row: round(nearest,calc(var(--comment-reply-avatar-size) / 2),2px);
+  --comment-thread-bend-center: round(
+    nearest,
+    calc(
+      (var(--comment-avatar-size) / 2) + var(--comment-avatar-top-padding) -
+        var(--comment-avatar-border)
+    ),
+    2px
+  );
+  --comment-thread-vertical-row: round(
+    nearest,
+    calc(var(--comment-reply-avatar-size) / 2),
+    2px
+  );
 }
-/* comment root */
+
+/* =====================================================================
+   THREAD LAYOUT
+   ===================================================================== */
+
+/* ----COMMENT---- */
+/* Adjust last reply thread container height when there is no reply toggle */
+[data-slot="comment"]:not(:has(> [data-slot="comment-reply-toggle"]))
+  > [data-slot="comment-reply-list"]
+  > [data-slot="comment-reply-item"]:last-child
+  > [data-slot="comment-thread"] {
+  height: calc(
+    var(--comment-thread-bend-row) + var(--comment-avatar-top-padding)
+  );
+}
+
+/* ----COMMENT REPLY LIST---- */
+/* Hide straight thread lines of the last reply when this is a nested reply list */
+/* ----COMMENT REPLY ITEM---- */
+[data-slot="comment-reply-item"]
+  > [data-slot="comment-thread"]
+  [data-disablebend="true"]
+  [data-slot="comment-rail"] {
+  width: calc((var(--comment-avatar-size) / 2) + 1px);
+}
+
+/* =====================================================================
+   THREAD VISIBILITY (display: none)
+   ===================================================================== */
+
+/* ----COMMENT---- */
 /* Hide main thread when there are no replies and no reply toggle */
 [data-slot="comment"]
   > [data-slot="comment-main"]:not(
@@ -113,16 +154,32 @@
   display: none;
 }
 
-/* Adjust last reply thread height when there is no reply toggle */
-[data-slot="comment"]:not(:has(> [data-slot="comment-reply-toggle"]))
-  > [data-slot="comment-reply-list"]
-  > [data-slot="comment-reply-item"]:last-child
+/* ----COMMENT REPLY RENDER---- */
+/* Hide Vertical thread line ( bottom of the avatar) when there is no reply list */
+[data-slot="comment-reply-render"]
+  > [data-slot="comment-content"]:not(
+    :has(~ [data-slot="comment-reply-list"])
+  ):not(:has(~ [data-slot="comment-reply-toggle"]))
+  > [data-slot="comment-side"]
   > [data-slot="comment-thread"] {
-  height: calc(
-    var(--comment-thread-bend-row) + var(--comment-avatar-top-padding)
-  );
+  display: none;
 }
 
+/* =====================================================================
+   THREAD BORDER COLOR + HOVER
+   ===================================================================== */
+
+/* ----COMMENT THREADLINE (default + self hover)---- */
+[data-slot="comment-thread"] > * {
+  border-color: var(--border-thread-default);
+}
+
+[data-slot="comment-thread"]:has([data-slot="comment-rail"]:hover)
+  > [data-thread] {
+  border-color: var(--border-thread-hover);
+}
+
+/* ----COMMENT---- */
 /* Main thread hover: highlight all bottom sibling reply threads */
 [data-slot="comment"]:has(
     > [data-slot="comment-main"]
@@ -188,33 +245,47 @@
   > * {
   border-color: var(--border-thread-hover);
 }
-/* ----COMMENT THREADLINE---- */
-[data-slot="comment-thread"] > * {
-  border-color: var(--border-thread-default);
+
+/* ----COMMENT REPLY LIST---- */
+/* Reply item thread hover: highlight reply toggle thread */
+[data-slot="comment-reply-list"]:has(
+    > [data-slot="comment-reply-item"]
+      > [data-slot="comment-thread"]
+      [data-slot="comment-rail"]:hover
+  )
+  > [data-slot="comment-reply-toggle"]
+  > [data-slot="comment-thread"]
+  [data-thread] {
+  border-color: var(--border-thread-hover);
 }
 
-[data-slot="comment-thread"]:has([data-slot="comment-rail"]:hover)
-  > [data-thread] {
+/* Reply toggle thread hover: highlight reply item thread */
+[data-slot="comment-reply-list"]:has(
+    > [data-slot="comment-reply-toggle"]
+      > [data-slot="comment-thread"]
+      [data-slot="comment-rail"]:hover
+  )
+  > [data-slot="comment-reply-item"]
+  > [data-slot="comment-thread"]
+  > * {
+  border-color: var(--border-thread-hover);
+}
+
+/* Reply item thread hover: highlight sibling threads */
+[data-slot="comment-reply-list"]:has(
+    > [data-slot="comment-reply-item"]
+      > [data-slot="comment-thread"]
+      [data-slot="comment-rail"]:hover
+  )
+  > *
+  > [data-slot="comment-thread"]
+  > * {
   border-color: var(--border-thread-hover);
 }
 
 /* ----COMMENT REPLY ITEM---- */
-[data-slot="comment-reply-item"]
-  > [data-slot="comment-thread"]
-  [data-disablebend="true"]
-  [data-slot="comment-rail"] {
-  width: calc((var(--comment-avatar-size) / 2) + 1px);
-}
 
 /* ----COMMENT REPLY RENDER---- */
-/* Hide thread line when there is no reply list */
-[data-slot="comment-reply-render"]
-  > [data-slot="comment-content"]:not(:has(~ [data-slot="comment-reply-list"]))
-  > [data-slot="comment-side"]
-  > [data-slot="comment-thread"] {
-  display: none;
-}
-
 /* Highlight nested reply threads when parent thread rail is hovered */
 [data-slot="comment-reply-render"]:has(
     > [data-slot="comment-content"]
@@ -225,6 +296,16 @@
   > *
   > [data-slot="comment-thread"]
   > * {
+  border-color: var(--border-thread-hover);
+}
+[data-slot="comment-reply-render"]:has(
+    > [data-slot="comment-content"]
+      [data-slot="comment-thread"]
+      [data-slot="comment-rail"]:hover
+  )
+  > [data-slot="comment-reply-toggle"]
+  > [data-slot="comment-thread"]
+  [data-thread] {
   border-color: var(--border-thread-hover);
 }
 
@@ -254,77 +335,26 @@
   border-color: var(--border-thread-hover);
 }
 
-/* Highlight sibling threads when reply toggle rail is hovered */
+/* Reply item thread hover: highlight reply toggle thread */
 [data-slot="comment-reply-render"]:has(
     > [data-slot="comment-reply-list"]
-      > [data-slot="comment-reply-toggle"]
-      > [data-slot="comment-thread"]
-      [data-slot="comment-rail"]:hover
-  )
-  > *
-  > *
-  > [data-slot="comment-thread"]
-  > * {
-  border-color: var(--border-thread-hover);
-}
-
-/* Hide reply toggle */
-[data-slot="comment-reply-render"] > [data-slot="comment-reply-toggle"] {
-  display: none;
-}
-
-/*comment reply list*/
-/* Hide straight thread lines of the last reply when this is a nested reply list */
-[data-slot="comment-reply-list"]:not(
-    [data-slot="comment"] > [data-slot="comment-reply-list"]
-  )
-  > [data-slot="comment-reply-item"]:not(:has(+ *))
-  > [data-slot="comment-thread"]
-  > [data-thread]:not([data-thread="bend"]) {
-  display: none;
-}
-
-/* Adjust last reply thread height */
-[data-slot="comment-reply-list"]:not(
-    [data-slot="comment"] > [data-slot="comment-reply-list"]
-  )
-  > [data-slot="comment-reply-item"]:not(:has(+ *))
-  > [data-slot="comment-thread"] {
-  height: calc(
-    var(--comment-thread-bend-row) + var(--comment-avatar-top-padding)
-  );
-}
-
-/* Reply item thread hover: highlight reply toggle thread */
-[data-slot="comment-reply-list"]:has(
-    > [data-slot="comment-reply-item"]
+      > [data-slot="comment-reply-item"]
       > [data-slot="comment-thread"]
       [data-slot="comment-rail"]:hover
   )
   > [data-slot="comment-reply-toggle"]
   > [data-slot="comment-thread"]
-  > * {
+  [data-thread] {
   border-color: var(--border-thread-hover);
 }
 
-/* Reply toggle thread hover: highlight reply item thread */
-[data-slot="comment-reply-list"]:has(
+/* Highlight sibling threads when reply toggle rail is hovered */
+[data-slot="comment-reply-render"]:has(
     > [data-slot="comment-reply-toggle"]
       > [data-slot="comment-thread"]
       [data-slot="comment-rail"]:hover
   )
-  > [data-slot="comment-reply-item"]
-  > [data-slot="comment-thread"]
-  > * {
-  border-color: var(--border-thread-hover);
-}
-
-/* Reply item thread hover: highlight sibling threads */
-[data-slot="comment-reply-list"]:has(
-    > [data-slot="comment-reply-item"]
-      > [data-slot="comment-thread"]
-      [data-slot="comment-rail"]:hover
-  )
+  > *
   > *
   > [data-slot="comment-thread"]
   > * {
