@@ -10,7 +10,7 @@ const CommentMessageText = ({
   return (
     <div
       className={cn(
-        "w-full text-left *:text-sm",
+        "w-full min-w-0 max-w-full pe-2 @md:pe-0 text-left whitespace-pre-line break-words [overflow-wrap:anywhere] hyphens-auto *:text-xs/relaxed @xs:*:text-sm/relaxed @2xl:*:text-base/relaxed",
         className,
       )}
       role="comment message text"
