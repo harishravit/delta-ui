@@ -73,4 +73,3 @@ export const getParentCommentID = (commentId: string) => {
   );
   console.log(commentId, commentContent);
 };
-

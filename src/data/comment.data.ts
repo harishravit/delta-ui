@@ -5,15 +5,19 @@ const POST_ID = crypto.randomUUID();
 
 type User = DeltaUiComment["user"] & { id: string };
 
-const createUser = (name: string, role?: string): User => ({
-  id: crypto.randomUUID(),
+const createUser = (
+  name: string,
+  role?: string,
+  id: string = crypto.randomUUID(),
+): User => ({
+  id,
   name,
   role,
   avatar: getAvatar(name),
 });
 
 const users = {
-  harish: createUser("Harish Ravi", "Author of @Delta-ui"),
+  harish: createUser("Harish Ravi", "Author of @Delta-ui", "HARISH_14"),
   olivia: createUser("Olivia Martin"),
   liam: createUser("Liam Chen"),
   sofia: createUser("Sofia Rossi"),
@@ -22,6 +26,7 @@ const users = {
   ethan: createUser("Ethan Brooks"),
   mia: createUser("Mia Johnson"),
   lucas: createUser("Lucas Silva"),
+  harishK: createUser("Harish Kumar", undefined, "HARISH_1406"),
 };
 
 export const commentMap: DeltaUiCommentMap = new Map<string, DeltaUiComment>();
@@ -63,7 +68,10 @@ export const rootCommentIds: string[] = [
             users.harish,
             "Thanks! The thread line took a few iterations to get right.",
           ),
-          createComment(users.liam, "Worth it, it looks great on mobile too."),
+          createComment(
+            users.harishK,
+            "Worth it, it looks great on mobile too.",
+          ),
         ],
       ),
       createComment(
@@ -79,7 +87,7 @@ export const rootCommentIds: string[] = [
   createComment(
     users.aisha,
     "The reply toggle animation is really smooth. Nice work!",
-    [createComment(users.ethan, "Same here, it feels very native.")],
+    [createComment(users.harishK, "Same here, it feels very native.")],
   ),
   createComment(users.mia, "Bookmarking this for my next project."),
   createComment(

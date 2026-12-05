@@ -30,11 +30,11 @@ const CommentReplyToggle = ({
       <CommentThreadLine
         className={cn(
           "grid-rows-1 h-full",
-          hideBend && "[&>[data-slot=comment-rail]]:hidden",
-          hideVertical && "[&>[data-thread=vertical]]:hidden",
-          hideBend && "[&>[data-thread=bend]]:hidden",
+          hideBend && "*:data-[slot=comment-rail]:hidden",
+          hideVertical && "*:data-[thread=vertical]:hidden",
+          hideBend && "*:data-[thread=bend]:hidden",
           "[&>[data-thread]:not([data-thread=bend])]:hidden",
-          "[&>[data-slot=comment-rail]]:h-[calc(var(--comment-thread-bend-center)+8px)]",
+          "*:data-[slot=comment-rail]:h-[calc(var(--comment-thread-bend-center)+8px)]",
         )}
         varients="reply"
       />
